@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" role="img" aria-label="Offers and signup">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8f2c"/>
+      <stop offset="1" stop-color="#ffc46a"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="540" rx="46" fill="url(#bg)"/>
+  <rect x="108" y="104" width="542" height="332" rx="30" fill="rgba(255,255,255,0.22)"/>
+  <rect x="158" y="152" width="442" height="242" rx="20" fill="#fff7eb"/>
+  <rect x="196" y="194" width="202" height="26" rx="13" fill="#ffd6b0"/>
+  <rect x="196" y="236" width="312" height="18" rx="9" fill="#ffe6cb"/>
+  <rect x="196" y="266" width="278" height="18" rx="9" fill="#ffe6cb"/>
+  <rect x="196" y="310" width="160" height="44" rx="22" fill="#ff7b1f"/>
+  <text x="236" y="338" fill="#fff" font-size="20" font-family="Arial, sans-serif" font-weight="700">Join Now</text>
+  <circle cx="534" cy="225" r="54" fill="#ff8f2c"/>
+  <text x="501" y="234" fill="#fff" font-size="28" font-family="Arial, sans-serif" font-weight="700">NEW</text>
+  <circle cx="552" cy="335" r="32" fill="#ffd46d"/>
+  <text x="52" y="62" fill="#fff6e8" font-size="34" font-family="Arial, sans-serif" font-weight="700">Signup for member-only offers</text>
+</svg>

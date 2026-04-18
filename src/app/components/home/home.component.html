@@ -1,0 +1,143 @@
+<section class="home-shell" [class.blur-active]="!!activePreviewProduct">
+  <div class="hero-panel">
+    <div class="hero-copy">
+      <p class="eyebrow">Open catalog</p>
+      <h1>Cheerful shopping for the whole store.</h1>
+      <p class="hero-text">
+        Browse the products below. Signing in unlocks ordering, checkout access, and your protected order flow.
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" class="primary-action" (click)="orderNow(featuredProduct)">
+          {{ isLoggedIn() ? 'Start ordering' : 'Login to order' }}
+        </button>
+        <a routerLink="/register" class="secondary-action" *ngIf="!isLoggedIn()">Create account</a>
+        <a routerLink="/login" class="secondary-action" *ngIf="isLoggedIn()">Switch account</a>
+      </div>
+
+      <div class="login-banner" [class.locked]="!isLoggedIn()">
+        <span class="status-dot"></span>
+        <span *ngIf="isLoggedIn(); else guestState">Signed in and ready to place orders.</span>
+        <ng-template #guestState>Browsing is available. Login is required before ordering.</ng-template>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <span class="card-label">Featured pick</span>
+      <img
+        class="hero-product-image"
+        [src]="featuredProduct.imageUrl"
+        [alt]="featuredProduct.name"
+      />
+      <h2>{{ featuredProduct.name }}</h2>
+      <p>{{ featuredProduct.description }}</p>
+
+      <div class="hero-meta">
+        <div>
+          <strong>₹{{ featuredProduct.price }}</strong>
+          <span>{{ featuredProduct.delivery }}</span>
+        </div>
+        <div>
+          <strong>{{ featuredProduct.rating }} ★</strong>
+          <span>{{ featuredProduct.reviews | number }} ratings</span>
+        </div>
+      </div>
+
+      <div class="slider-controls">
+        <button type="button" class="slide-btn" (click)="previousFeatured()" aria-label="Previous featured product">‹</button>
+        <div class="slide-dots">
+          <button
+            type="button"
+            class="slide-dot"
+            *ngFor="let item of products; index as i"
+            [class.active]="i === featuredIndex"
+            (click)="setFeatured(i)"
+            [attr.aria-label]="'Go to slide ' + (i + 1)"
+          ></button>
+        </div>
+        <button type="button" class="slide-btn" (click)="nextFeatured()" aria-label="Next featured product">›</button>
+      </div>
+
+      <button type="button" class="preview-button" (click)="previewProduct(featuredProduct)">
+        Preview details
+      </button>
+    </div>
+  </div>
+
+  <section class="catalog-section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Handpicked products</p>
+        <h2>Tap a card to spotlight it</h2>
+      </div>
+
+      <span class="catalog-status">
+        {{ isLoggedIn() ? 'Ordering enabled' : 'Login required for order actions' }}
+      </span>
+    </div>
+
+    <div class="product-grid">
+      <article
+        class="product-card"
+        *ngFor="let product of products"
+      >
+        <img class="product-image" [src]="product.imageUrl" [alt]="product.name" />
+
+        <div class="product-top">
+          <span class="chip">{{ product.tag }}</span>
+          <span class="price">₹{{ product.price }}</span>
+        </div>
+
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <p class="highlight">{{ product.highlight }}</p>
+        <p class="delivery">{{ product.delivery }}</p>
+        <p class="rating">{{ product.rating }} ★ | {{ product.reviews | number }} ratings</p>
+
+        <div class="card-actions">
+          <button type="button" class="ghost-action" (click)="previewProduct(product)">Preview</button>
+          <button type="button" class="primary-action small" (click)="orderNow(product)">
+            {{ isLoggedIn() ? 'Place order' : 'Login to order' }}
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="preview-overlay" *ngIf="activePreviewProduct" (click)="closePreview()">
+    <section class="preview-modal" (click)="$event.stopPropagation()">
+      <button type="button" class="close-btn" (click)="closePreview()" aria-label="Close preview">×</button>
+
+      <div class="details-image-wrap">
+        <img [src]="activePreviewProduct.imageUrl" [alt]="activePreviewProduct.name" />
+      </div>
+
+      <div class="details-content">
+        <p class="category">{{ activePreviewProduct.category }} | {{ activePreviewProduct.tag }}</p>
+        <h2>{{ activePreviewProduct.name }}</h2>
+        <p class="detail-long-copy">{{ activePreviewProduct.longDescription }}</p>
+
+        <div class="rating-line">
+          <span>{{ activePreviewProduct.rating }} ★</span>
+          <span>{{ activePreviewProduct.reviews | number }} ratings</span>
+          <span>{{ activePreviewProduct.stock }}</span>
+        </div>
+
+        <h3>About this item</h3>
+        <ul>
+          <li *ngFor="let feature of activePreviewProduct.features">{{ feature }}</li>
+        </ul>
+      </div>
+
+      <aside class="buy-box">
+        <p class="price-now">₹{{ activePreviewProduct.price }}</p>
+        <p class="price-old">M.R.P: ₹{{ activePreviewProduct.originalPrice }}</p>
+        <p class="discount">You save {{ getDiscount(activePreviewProduct) }}%</p>
+        <p class="delivery-detail">{{ activePreviewProduct.delivery }}</p>
+        <button type="button" class="primary-action" (click)="orderNow(activePreviewProduct)">
+          {{ isLoggedIn() ? 'Buy now' : 'Login to buy' }}
+        </button>
+      </aside>
+    </section>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Mobile Phone">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7ea"/>
+      <stop offset="1" stop-color="#ffd6c2"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f35f7d"/>
+      <stop offset="1" stop-color="#ffb56f"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="36" fill="url(#bg)"/>
+  <rect x="230" y="55" width="180" height="310" rx="30" fill="#1f212a"/>
+  <rect x="245" y="82" width="150" height="252" rx="20" fill="url(#screen)"/>
+  <rect x="292" y="67" width="56" height="8" rx="4" fill="#707a90"/>
+  <circle cx="320" cy="350" r="10" fill="#707a90"/>
+  <circle cx="280" cy="130" r="18" fill="rgba(255,255,255,0.35)"/>
+  <circle cx="345" cy="190" r="24" fill="rgba(255,255,255,0.25)"/>
+  <text x="34" y="52" fill="#94451e" font-size="30" font-family="Arial, sans-serif" font-weight="700">Mobile</text>
+</svg>

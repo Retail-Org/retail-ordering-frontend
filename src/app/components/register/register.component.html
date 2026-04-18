@@ -1,0 +1,70 @@
+<div class="auth-page">
+  <aside class="auth-panel">
+    <div class="visual-panel">
+      <img src="assets/images/auth/register-offers.svg" alt="Exclusive offers" />
+      <h3>Fresh offers for every new member.</h3>
+      <p>Sign up once and keep your ordering flow smooth whenever you return.</p>
+      <div class="visual-metrics">
+        <div>
+          <strong>4 items</strong>
+          <span>Ready in catalog now</span>
+        </div>
+        <div>
+          <strong>1-click</strong>
+          <span>Route back after login</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="auth-card">
+    <p class="eyebrow">Retail Choice</p>
+    <h2>Create account and start ordering</h2>
+    <p class="lead">
+      Keep browsing publicly and unlock protected order actions with your new account.
+    </p>
+
+    <form class="auth-form" (ngSubmit)="register()">
+      <label>
+        Name
+        <input
+          type="text"
+          placeholder="Your name"
+          [(ngModel)]="name"
+          name="name"
+          required
+        />
+      </label>
+
+      <label>
+        Email
+        <input
+          type="email"
+          placeholder="you@example.com"
+          [(ngModel)]="email"
+          name="email"
+          required
+        />
+      </label>
+
+      <label>
+        Password
+        <input
+          type="password"
+          placeholder="Create a strong password"
+          [(ngModel)]="password"
+          name="password"
+          required
+        />
+      </label>
+
+      <div class="message error" *ngIf="message">{{ message }}</div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Creating account...' : 'Register' }}
+      </button>
+    </form>
+
+    <p class="auth-footnote">Already have an account? <a routerLink="/login">Back to login</a></p>
+  </section>
+</div>

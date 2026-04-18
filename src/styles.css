@@ -1,1 +1,55 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+	color-scheme: light;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	min-height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: 'Outfit', 'Trebuchet MS', sans-serif;
+	color: #231815;
+	background:
+		radial-gradient(circle at top left, rgba(255, 238, 197, 0.9), transparent 32%),
+		radial-gradient(circle at top right, rgba(255, 214, 220, 0.75), transparent 24%),
+		linear-gradient(180deg, #fffdf8 0%, #fff8ef 55%, #fff4e7 100%);
+	overflow-x: hidden;
+}
+
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	background-image: radial-gradient(rgba(255, 255, 255, 0.65) 1px, transparent 1px);
+	background-size: 28px 28px;
+	opacity: 0.35;
+}
+
+a {
+	text-decoration: none;
+	color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+	font: inherit;
+}
+
+button {
+	transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover {
+	transform: translateY(-1px);
+}

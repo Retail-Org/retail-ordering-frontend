@@ -1,0 +1,136 @@
+:host {
+	display: block;
+	min-height: 100vh;
+}
+
+.app-shell {
+	min-height: 100vh;
+	padding: 22px;
+}
+
+.topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 18px 22px;
+	border: 1px solid rgba(255, 255, 255, 0.72);
+	background: rgba(255, 255, 255, 0.72);
+	backdrop-filter: blur(18px);
+	border-radius: 28px;
+	box-shadow: 0 20px 60px rgba(57, 38, 17, 0.12);
+	position: sticky;
+	top: 18px;
+	z-index: 10;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+}
+
+.brand-mark {
+	width: 48px;
+	height: 48px;
+	border-radius: 16px;
+	display: grid;
+	place-items: center;
+	color: #ffffff;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	background: linear-gradient(135deg, #ff8a3d 0%, #ffca66 100%);
+	box-shadow: 0 14px 30px rgba(255, 146, 46, 0.3);
+	flex-shrink: 0;
+}
+
+.brand-copy {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.brand-copy strong {
+	font-size: 1.05rem;
+	color: #281b12;
+}
+
+.brand-copy small {
+	color: #6d5f54;
+}
+
+.nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	justify-content: center;
+}
+
+.nav-links a {
+	padding: 10px 14px;
+	border-radius: 999px;
+	color: #56473b;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+	background: #ffe8c7;
+	color: #8c4c00;
+}
+
+.auth-actions {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.ghost-button,
+.solid-button {
+	border: none;
+	border-radius: 999px;
+	padding: 11px 18px;
+	font-weight: 700;
+	cursor: pointer;
+	text-decoration: none;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.ghost-button {
+	background: rgba(255, 255, 255, 0.82);
+	color: #5d4f44;
+	border: 1px solid rgba(255, 196, 143, 0.5);
+}
+
+.solid-button {
+	background: linear-gradient(135deg, #ff8a3d 0%, #ffca66 100%);
+	color: #3b2208;
+	box-shadow: 0 12px 24px rgba(255, 152, 56, 0.24);
+}
+
+.ghost-button:hover,
+.solid-button:hover {
+	transform: translateY(-1px);
+}
+
+.page-frame {
+	padding: 24px 6px 10px;
+}
+
+@media (max-width: 900px) {
+	.topbar {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.brand {
+		justify-content: center;
+	}
+
+	.nav-links,
+	.auth-actions {
+		justify-content: center;
+	}
+}
